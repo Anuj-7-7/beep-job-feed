@@ -3,3 +3,4 @@
 **What I added:** search(jobs, city, role_contains, fresher_only) in jobfeed/feed.py (reuses dedupe/is_fresher/normalize_city, copies dicts, newest first by posted_on) and a Flask app.py serving GET /jobs?city=&q= by calling search(). Checked locally with curl.
 **What I threw away / did not do:** no frontend, auth, database or Docker; no automated API tests (checked by hand); not deployed. Known limit: two genuinely different openings with the same company, title and city would be merged by dedupe.
 **Run it:** pip install -r requirements.txt, then python -m pytest -q, then python -m flask --app app run.
+**Extra file:** conftest.py (comment only) so plain `pytest -q` can import jobfeed; it is not a test and no tests were edited.
